@@ -4,6 +4,7 @@ resumo: Começa na quarta a transição para o fim da escala 6x1. Quem tem equip
 data: 2026-12-14
 hora: 10:00
 categoria: legislacao
+foto: equipe-limpeza-2.jpg
 fontes:
   - ISTOÉ Dinheiro — Fim da escala 6×1: transição começa em 16 de dezembro | https://istoedinheiro.com.br/fim-escala-6x1-16-dezembro-2026-jornada-42-horas-stf
   - Brasil em Folhas — Empresas de limpeza urbana temem fim da escala 6×1 | https://brasilemfolhas.com.br/2026/12/empresas-de-limpeza-urbana-temem-fim-da-escala-6x1/

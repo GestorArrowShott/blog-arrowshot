@@ -3,6 +3,7 @@ titulo: Limpeza de banheiro coletivo dá insalubridade de 40%: entenda a regra
 resumo: A Súmula 448 do TST garante adicional em grau máximo para quem limpa banheiro de uso coletivo e de grande circulação. Veja quando vale e como colocar no preço.
 data: 2026-12-14
 categoria: gestao
+foto: banheiro-limpeza-1.jpg
 fontes:
   - Migalhas — Limpa banheiro no trabalho? A súmula 448 do TST garante 40% a mais | https://www.migalhas.com.br/depeso/469523/limpa-banheiro-no-trabalho-a-sumula-448-do-tst-garante-40-a-mais
   - TST — Súmula nº 448 (Res. 194/2014)

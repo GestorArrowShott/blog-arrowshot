@@ -24,6 +24,7 @@ const CATEGORIAS = {
 };
 
 const ROOT = __dirname;
+const FOTOS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, "fotos.json"), "utf8")).map((f) => [f.arquivo, f]));
 const OUT = path.join(ROOT, "dist");
 const PREVIEW = process.env.VERCEL_ENV === "preview" || process.env.PREVIA === "1";
 
@@ -115,6 +116,8 @@ function carregarPosts() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.data)) throw new Error(`${arq}: data deve ser AAAA-MM-DD`);
     if (!CATEGORIAS[meta.categoria]) throw new Error(`${arq}: categoria "${meta.categoria}" não existe (use: ${Object.keys(CATEGORIAS).join(", ")})`);
     if (!meta.fontes.length) throw new Error(`${arq}: todo post precisa de pelo menos 1 fonte`);
+    if (!meta.foto || !FOTOS[meta.foto]) throw new Error(`${arq}: "foto" precisa ser um arquivo de fotos.json (ex.: equipe-limpeza-1.jpg)`);
+    meta.fotoInfo = FOTOS[meta.foto];
     if (meta.status === "rascunho" && !PREVIEW) continue;
     posts.push({ ...meta, slug, corpo, html: markdown(corpo), min: minutosLeitura(corpo), url: `/${slug}/` });
   }
@@ -128,7 +131,7 @@ function carregarPosts() {
 const waLink = (msg) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
 const WA_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.1 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-8A8.9 8.9 0 0 0 17.6 6.3ZM12 20.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 20.2Zm4.2-5.8c-.2-.1-1.3-.7-1.6-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.5-.5-.6-1-1.3-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.1-.4 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3Z"/></svg>`;
 
-function layout({ titulo, descricao, canonico, conteudo, jsonld = "", tipo = "website", atual = "" }) {
+function layout({ titulo, descricao, canonico, conteudo, jsonld = "", tipo = "website", atual = "", imagem = "/img/og.jpg" }) {
   const tituloCompleto = titulo === SITE.nome ? `${SITE.nome} | Notícias do mercado de limpeza` : `${titulo} | ${SITE.nome}`;
   const navCat = Object.entries(CATEGORIAS).slice(0, 4).map(([k, c]) => `<a href="/categoria/${k}/"${atual === k ? ' aria-current="page"' : ""}>${c.nome}</a>`).join("");
   return `<!DOCTYPE html>
@@ -145,7 +148,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:url" content="${SITE.url}${canonico}">
-<meta property="og:image" content="${SITE.url}/img/og.jpg">
+<meta property="og:image" content="${SITE.url}${imagem}">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="/img/ArrowShotICon.jpg">
@@ -201,9 +204,11 @@ ${conteudo}
 </html>`;
 }
 
-function capa(p, h = "h2") {
+function capa(p, grande = false) {
   const c = CATEGORIAS[p.categoria];
-  return `<div class="cover cat-${p.categoria}" aria-hidden="true"><span class="cover-icon">${c.icone}</span><span class="cover-label">${c.nome}</span></div>`;
+  const f = p.fotoInfo;
+  return `<figure class="cover cover-foto"><img src="/img/fotos/${p.foto}" alt="${esc(f.descricao)}" width="1200" height="675" loading="${grande ? "eager" : "lazy"}" decoding="async"><span class="cover-label">${c.nome}</span></figure>`
+    + (grande ? `<p class="credito">Foto: <a href="${esc(f.link)}" target="_blank" rel="noopener nofollow">${esc(f.fotografo)} / Pexels</a></p>` : "");
 }
 function metaLinha(p) {
   return `<div class="meta"><span class="cat">${CATEGORIAS[p.categoria].nome}</span><time datetime="${p.data}">${dataBR(p.data)}</time><span>${p.min} min de leitura</span></div>`;
@@ -232,7 +237,7 @@ function paginaPost(p, todos) {
   const jsonld = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "NewsArticle", headline: p.titulo, description: p.resumo,
     datePublished: p.data, dateModified: p.atualizado || p.data, inLanguage: "pt-BR",
-    mainEntityOfPage: `${SITE.url}${p.url}`, image: [`${SITE.url}/img/og.jpg`],
+    mainEntityOfPage: `${SITE.url}${p.url}`, image: [`${SITE.url}/img/fotos/${p.foto}`],
     author: { "@type": "Organization", name: "Arrow Shot Marketing", url: SITE.siteAgencia },
     publisher: { "@type": "Organization", name: "Arrow Shot Marketing", logo: { "@type": "ImageObject", url: `${SITE.url}/img/transferir.png` } },
     articleSection: CATEGORIAS[p.categoria].nome,
@@ -242,13 +247,13 @@ function paginaPost(p, todos) {
 ${metaLinha(p)}
 <h1>${esc(p.titulo)}</h1>
 <p class="lead">${esc(p.resumo)}</p>
-${capa(p)}
+${capa(p, true)}
 <div class="content">${p.html}</div>
 ${fontes}
 ${cta}
 </article>
 ${rel.length ? `<section class="related" aria-label="Leia também"><h2>Leia também</h2><div class="grid">${rel.map(card).join("")}</div></section>` : ""}`;
-  return layout({ titulo: p.titulo, descricao: p.resumo, canonico: p.url, conteudo: html, jsonld, tipo: "article" });
+  return layout({ titulo: p.titulo, descricao: p.resumo, canonico: p.url, conteudo: html, jsonld, tipo: "article", imagem: `/img/fotos/${p.foto}` });
 }
 
 // ---------- build ----------

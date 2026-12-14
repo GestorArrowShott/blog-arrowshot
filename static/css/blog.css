@@ -158,3 +158,13 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--cyan); outline-of
 
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 @media (max-width:480px){ .header-inner{ padding:12px 18px; } .header-inner .btn-small{ padding:8px 14px; font-size:12px; } .container{ padding:0 18px; } .post{ padding:40px 18px 30px; } }
+
+/* capa com foto */
+.cover-foto{ margin:0; padding:0; background:#0d1020; }
+.cover-foto::after{ background:linear-gradient(180deg, transparent 45%, rgba(6,8,16,.75)); background-size:auto; mask-image:none; }
+.cover-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease-out); }
+.card:hover .cover-foto img, .featured:hover .cover-foto img{ transform:scale(1.04); }
+.cover-foto .cover-label{ position:absolute; left:16px; bottom:16px; }
+.post .cover-foto{ margin:30px 0 8px; }
+.credito{ font-size:12.5px; color:var(--ink-faint); margin-bottom:30px; }
+.credito a{ text-decoration:underline; text-underline-offset:2px; }

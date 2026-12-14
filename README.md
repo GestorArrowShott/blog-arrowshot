@@ -2,22 +2,15 @@
 
 Blog de notícias do mercado de limpeza, no endereço blog.marketingparalimpeza.com.br.
 
-- `posts/` guarda um arquivo `.md` por post, no formato descrito em `AGENTE.md`.
-- `static/` guarda o CSS e as imagens.
-- `build.js` gera o site em `dist/` (sem dependências). Para testar: `node build.js`. Para ver como prévia: `PREVIA=1 node build.js`.
-- A Vercel roda o build sozinha a cada push.
-
-## Como os posts chegam
-Um agente agendado do Claude Code roda segunda, quarta e sexta e segue as regras do `AGENTE.md`. A cada rodada ele:
+**É automático.** Segunda, quarta e sexta, às 7h, um agente do Claude Code:
 
 1. pesquisa as notícias da semana
 2. escreve 1 post
-3. abre um **pull request**
+3. escolhe uma foto do banco
+4. publica
 
-Na página do PR aparece o link da prévia da Vercel.
+O GitHub Pages põe o post no ar em ~1 min. As regras do agente estão no `AGENTE.md`.
 
-- **Aprovar:** clique em *Merge pull request*. O post entra no ar em ~30 s.
-- **Descartar:** clique em *Close pull request*.
-- **Corrigir:** edite o arquivo no próprio PR antes do merge, ou peça a correção ao Claude.
-
-O agente nunca publica direto na `main`.
+- `posts/` guarda um `.md` por post. Para tirar um post do ar, apague o arquivo.
+- `fotos.json` e `static/img/fotos/` são o banco de fotos (Pexels, uso livre).
+- `node build.js` gera o site em `dist/`.

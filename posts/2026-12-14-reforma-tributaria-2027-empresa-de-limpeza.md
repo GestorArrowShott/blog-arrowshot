@@ -4,6 +4,7 @@ resumo: Em janeiro a CBS substitui PIS e Cofins. Para quem presta limpeza para e
 data: 2026-12-14
 hora: 09:00
 categoria: legislacao
+foto: contas-calculadora-1.jpg
 fontes:
   - RBTV — Limpidus orienta rede sobre impactos da reforma tributária | https://rbtv.com.br/noticia/42376/limpidus-orienta-rede-sobre-impactos-da-reforma-tributaria
   - Conube — Simples Nacional 2027: o que muda com a Reforma Tributária | https://conube.com.br/blog/simples-nacional-reforma-tributaria/
