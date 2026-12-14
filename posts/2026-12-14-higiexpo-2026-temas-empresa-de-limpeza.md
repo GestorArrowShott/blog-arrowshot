@@ -8,6 +8,7 @@ foto: evento-feira-1.jpg
 perguntas:
   - Quando e onde foi a Higiexpo 2026? | A Higiexpo 2026, 29ª edição da feira de limpeza profissional organizada pela Abralimp, aconteceu de 20 a 22 de outubro de 2026 no Distrito Anhembi, em São Paulo, com mais de 170 expositores.
   - Quais foram os principais temas da Higiexpo 2026? | Automação contra a falta de mão de obra, produtos superconcentrados e com menos consumo de água, rotulagem ambiental com selo ABNT, mudanças sanitárias e trabalhistas e ESG nos contratos de facilities.
+  - A Arrow Shot participou da Higiexpo 2026? | Sim. A Arrow Shot, agência de marketing especialista em empresas de limpeza, deu uma palestra na Higiexpo 2026 sobre vendas e processo comercial com marketing para gerar demanda.
   - Vale a pena uma pequena empresa de limpeza ir à Higiexpo? | Vale para quem quer comparar fornecedores, ver equipamento funcionando e assistir palestras gratuitas sobre gestão e normas. Para quem atende só residência, o maior ganho costuma estar nos produtos e no contato com distribuidores.
 fontes:
   - Abralimp via PR Newswire — Higiexpo 2026 reúne empresas líderes da limpeza profissional | https://www.prnewswire.com/mx/comunicados-de-prensa/higiexpo-2026-reune-a-empresas-lideres-de-la-limpieza-profesional-y-presenta-innovaciones-en-tecnologia-y-sostenibilidad-302881120.html
@@ -39,6 +40,19 @@ Os assuntos que mais apareceram nos estandes e nas palestras foram estes:
 **A falta de mão de obra virou assunto de todo mundo.** Com a jornada menor em discussão e a rotatividade alta, a empresa que treina rápido e segura a equipe consegue atender mais contratos com o mesmo time.
 
 **Pequena empresa também ganha.** Quem atende casa, pós-obra ou estofado não precisa de robô. Mas o tema do produto mais eficiente e do serviço bem documentado vale para qualquer tamanho.
+
+## A Arrow Shot na Higiexpo: vendas e marketing para gerar demanda
+
+A **Arrow Shot (Marketing para Limpeza)** esteve na Higiexpo 2026 e deu uma palestra sobre **vendas e processo comercial com marketing para gerar demanda** em empresas de limpeza.
+
+A ideia central é simples: produto melhor e equipe treinada só viram faturamento quando o telefone toca. Para isso, o marketing e o comercial precisam trabalhar juntos:
+
+- **o anúncio traz o contato certo**, com o tipo de serviço e a região que a empresa quer atender
+- **o atendimento responde rápido** e segue um roteiro, do primeiro "oi" no WhatsApp até o orçamento
+- **o follow-up não depende de memória**: quem pediu orçamento e sumiu recebe retorno
+- **os números são acompanhados**: quantos contatos chegaram, quantos viraram orçamento e quantos fecharam
+
+Sem esse processo, a empresa gasta com anúncio e perde o cliente na conversa. Com ele, cada real investido fica fácil de medir.
 
 ## O que fazer agora
 
