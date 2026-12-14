@@ -83,6 +83,11 @@ function markdown(md) {
     let m;
     if ((m = l.match(/^(#{2,3})\s+(.*)/))) { const n = m[1].length; out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
     if (/^---+\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    // imagem própria em linha sozinha: ![legenda](/img/fotos/arquivo.jpg)
+    if ((m = l.match(/^!\[([^\]]*)\]\((\/img\/[^)\s]+)\)\s*$/))) {
+      out.push(`<figure class="post-foto"><img src="${m[2]}" alt="${esc(m[1])}" width="1200" height="675" loading="lazy" decoding="async"><figcaption>${inline(m[1])}</figcaption></figure>`);
+      i++; continue;
+    }
     if (/^>\s?/.test(l)) {
       const b = [];
       while (i < linhas.length && /^>\s?/.test(linhas[i])) b.push(linhas[i++].replace(/^>\s?/, ""));
@@ -99,7 +104,7 @@ function markdown(md) {
       out.push(`<ol>${it.join("")}</ol>`); continue;
     }
     const p = [];
-    while (i < linhas.length && linhas[i].trim() && !/^(#{2,3}\s|>|\s*[-*]\s+|\s*\d+[.)]\s+|---+\s*$)/.test(linhas[i])) p.push(linhas[i++].trim());
+    while (i < linhas.length && linhas[i].trim() && !/^(#{2,3}\s|>|\s*[-*]\s+|\s*\d+[.)]\s+|---+\s*$|!\[)/.test(linhas[i])) p.push(linhas[i++].trim());
     out.push(`<p>${inline(p.join(" "))}</p>`);
   }
   return out.join("\n");
@@ -219,7 +224,9 @@ function capa(p, grande = false) {
   const c = CATEGORIAS[p.categoria];
   const f = p.fotoInfo;
   return `<figure class="cover cover-foto"><img src="/img/fotos/${p.foto}" alt="${esc(f.descricao)}" width="1200" height="675" loading="${grande ? "eager" : "lazy"}" decoding="async"><span class="cover-label">${c.nome}</span></figure>`
-    + (grande ? `<p class="credito">Foto: <a href="${esc(f.link)}" target="_blank" rel="noopener nofollow">${esc(f.fotografo)} / Pexels</a></p>` : "");
+    + (grande ? (f.propria
+      ? `<p class="credito">Foto: ${esc(f.fotografo)} (registro próprio)</p>`
+      : `<p class="credito">Foto: <a href="${esc(f.link)}" target="_blank" rel="noopener nofollow">${esc(f.fotografo)} / Pexels</a></p>`) : "");
 }
 function metaLinha(p) {
   return `<div class="meta"><span class="cat">${CATEGORIAS[p.categoria].nome}</span><time datetime="${p.data}">${dataBR(p.data)}</time><span>${p.min} min de leitura</span></div>`;

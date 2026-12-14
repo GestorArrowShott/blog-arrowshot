@@ -271,5 +271,32 @@
   "descricao": "From above of crop anonymous person in rubber gloves using liquid toilet sanitizer and brush to clean toilet bowl in bathroom",
   "fotografo": "kaboompics",
   "link": "https://www.pexels.com/photo/crop-person-cleaning-toilet-with-toilet-brush-4239086/"
+ },
+ {
+  "arquivo": "higiexpo-2026-entrada.jpg",
+  "tema": "evento-feira",
+  "descricao": "Placa da entrada da Higiexpo 2026, 29ª edição, no Distrito Anhembi, em São Paulo.",
+  "fotografo": "Arrow Shot",
+  "link": "",
+  "propria": true,
+  "evento": "higiexpo-2026"
+ },
+ {
+  "arquivo": "higiexpo-2026-corredor.jpg",
+  "tema": "evento-feira",
+  "descricao": "Corredor da Higiexpo 2026 com visitantes e estandes de fabricantes de máquinas e produtos de limpeza.",
+  "fotografo": "Arrow Shot",
+  "link": "",
+  "propria": true,
+  "evento": "higiexpo-2026"
+ },
+ {
+  "arquivo": "higiexpo-2026-estande-arrow-shot.jpg",
+  "tema": "evento-feira",
+  "descricao": "Estande da Marketing para Limpeza (Arrow Shot) na Higiexpo 2026.",
+  "fotografo": "Arrow Shot",
+  "link": "",
+  "propria": true,
+  "evento": "higiexpo-2026"
  }
 ]

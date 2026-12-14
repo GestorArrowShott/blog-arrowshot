@@ -4,7 +4,7 @@ resumo: A maior feira de limpeza profissional do país reuniu mais de 170 exposi
 data: 2026-12-14
 hora: 19:00
 categoria: mercado
-foto: evento-feira-1.jpg
+foto: higiexpo-2026-entrada.jpg
 perguntas:
   - Quando e onde foi a Higiexpo 2026? | A Higiexpo 2026, 29ª edição da feira de limpeza profissional organizada pela Abralimp, aconteceu de 20 a 22 de outubro de 2026 no Distrito Anhembi, em São Paulo, com mais de 170 expositores.
   - Quais foram os principais temas da Higiexpo 2026? | Automação contra a falta de mão de obra, produtos superconcentrados e com menos consumo de água, rotulagem ambiental com selo ABNT, mudanças sanitárias e trabalhistas e ESG nos contratos de facilities.
@@ -22,6 +22,8 @@ A **Higiexpo 2026**, 29ª edição da maior feira de limpeza profissional da Am�
 ## O que aconteceu
 
 A Revista Hotéis contou **mais de 180 expositores e 400 marcas** em mais de 20 mil m², com previsão de mais de 20 mil visitantes. A Abralimp falava em mais de 170 expositores antes da abertura. A diferença é de contagem; o tamanho da feira é o mesmo.
+
+![Corredor da Higiexpo 2026, no Distrito Anhembi, com estandes de fabricantes de máquinas e produtos de limpeza. Foto: Arrow Shot.](/img/fotos/higiexpo-2026-corredor.jpg)
 
 Os assuntos que mais apareceram nos estandes e nas palestras foram estes:
 
@@ -44,6 +46,8 @@ Os assuntos que mais apareceram nos estandes e nas palestras foram estes:
 ## A Arrow Shot na Higiexpo: vendas e marketing para gerar demanda
 
 A **Arrow Shot (Marketing para Limpeza)** esteve na Higiexpo 2026 e deu uma palestra sobre **vendas e processo comercial com marketing para gerar demanda** em empresas de limpeza.
+
+![Estande da Marketing para Limpeza (Arrow Shot) na Higiexpo 2026. Foto: Arrow Shot.](/img/fotos/higiexpo-2026-estande-arrow-shot.jpg)
 
 A ideia central é simples: produto melhor e equipe treinada só viram faturamento quando o telefone toca. Para isso, o marketing e o comercial precisam trabalhar juntos:
 
