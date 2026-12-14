@@ -10,7 +10,7 @@ const SITE = {
   descricao: "Notícias do mercado de limpeza e facilities, explicadas para o dono de empresa de limpeza: o que muda e o que fazer.",
   siteAgencia: "https://marketingparalimpeza.com.br",
   whatsapp: "5561998615779",
-  agenda: "https://calendar.app.google/DNascXyV1B3ah8xb8",
+  agenda: "https://calendar.app.google/EMV7qsfXgkoVVVsy7",
   gtm: "GTM-583C67K2",
 };
 
