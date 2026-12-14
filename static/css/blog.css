@@ -168,3 +168,8 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--cyan); outline-of
 .post .cover-foto{ margin:30px 0 8px; }
 .credito{ font-size:12.5px; color:var(--ink-faint); margin-bottom:30px; }
 .credito a{ text-decoration:underline; text-underline-offset:2px; }
+
+/* perguntas frequentes */
+.faq h3{ font-size:17px; color:var(--ink); margin:18px 0 6px; }
+.faq h3:first-of-type{ margin-top:4px; }
+.faq p{ color:var(--ink-dim); font-size:15.5px; line-height:1.65; }

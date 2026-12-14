@@ -5,6 +5,10 @@ data: 2026-12-14
 hora: 06:00
 categoria: marketing
 foto: celular-marketing-3.jpg
+perguntas:
+  - O WhatsApp Business passou a cobrar por mensagem? | Desde 1º de outubro de 2026 a Meta cobra por quase toda mensagem enviada pela API oficial do WhatsApp Business, inclusive respostas de atendimento. Quem usa só o aplicativo WhatsApp Business no celular não paga por mensagem.
+  - Conversa que vem de anúncio no WhatsApp é cobrada? | Conversas iniciadas por anúncio de clique para o WhatsApp têm janela gratuita de 72 horas, segundo parceiros da Meta, o que torna esse tipo de anúncio mais vantajoso.
+  - Como a empresa de limpeza deve atender no WhatsApp em 2027? | Respondendo em minutos, com mensagens prontas para preço, região e agenda, pedindo logo tipo de limpeza, tamanho do imóvel, bairro e data, e trocando disparo em massa por anúncio.
 fontes:
   - ClickMassa — Nova cobrança da API do WhatsApp: o que muda em outubro | https://clickmassa.com.br/nova-cobranca-whatsapp-api/
   - Baruk Soft — O WhatsApp grátis acabou: por que 1º de outubro de 2026 vai redesenhar sua empresa | https://baruksoft.com/o-whatsapp-gratis-acabou-por-que-1o-de-outubro-de-2026-vai-redesenhar-a-sua-empresa/

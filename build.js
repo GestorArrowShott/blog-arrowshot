@@ -116,6 +116,8 @@ function carregarPosts() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.data)) throw new Error(`${arq}: data deve ser AAAA-MM-DD`);
     if (!CATEGORIAS[meta.categoria]) throw new Error(`${arq}: categoria "${meta.categoria}" não existe (use: ${Object.keys(CATEGORIAS).join(", ")})`);
     if (!meta.fontes.length) throw new Error(`${arq}: todo post precisa de pelo menos 1 fonte`);
+    meta.perguntas = (meta.perguntas || []).map((q) => ({ pergunta: q.nome, resposta: q.url }));
+    if (meta.perguntas.length < 2 || meta.perguntas.some((q) => !q.pergunta || !q.resposta)) throw new Error(`${arq}: precisa de pelo menos 2 "perguntas" no formato "- Pergunta? | Resposta"`);
     if (!meta.foto || !FOTOS[meta.foto]) throw new Error(`${arq}: "foto" precisa ser um arquivo de fotos.json (ex.: equipe-limpeza-1.jpg)`);
     meta.fotoInfo = FOTOS[meta.foto];
     if (meta.status === "rascunho" && !PREVIEW) continue;
@@ -126,6 +128,14 @@ function carregarPosts() {
   const chave = (p) => p.data + " " + (p.hora || "00:00");
   return posts.sort((a, b) => (chave(a) < chave(b) ? 1 : chave(a) > chave(b) ? -1 : a.slug.localeCompare(b.slug)));
 }
+
+// ---------- dados estruturados ----------
+const ORG = { "@type": "Organization", "@id": SITE.url + "/#org", name: "Arrow Shot Marketing", alternateName: "Arrow Shot", url: SITE.siteAgencia,
+  logo: SITE.url + "/img/transferir.png", description: "Agência de marketing digital especialista em empresas de limpeza e facilities no Brasil.",
+  areaServed: "BR", knowsAbout: ["marketing para empresas de limpeza", "Meta Ads", "Google Ads", "mercado de limpeza profissional", "facilities"],
+  sameAs: ["https://www.instagram.com/marketingparalimpeza/", "https://www.youtube.com/@marketingparalimpeza", SITE.siteAgencia],
+  contactPoint: { "@type": "ContactPoint", telephone: "+55-61-99861-5779", contactType: "sales", availableLanguage: "Portuguese" } };
+function ldScript(itens) { return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [ORG, ...itens] }).replace(/</g, "\\u003c")}</script>`; }
 
 // ---------- pedaços de layout ----------
 const waLink = (msg) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -194,6 +204,7 @@ ${conteudo}
       <a href="${SITE.agenda}" target="_blank" rel="noopener">Agendar reunião com o Bruno</a>
       <a href="${waLink("Olá! Vim pelo blog e quero saber mais sobre o marketing para minha empresa de limpeza.")}" target="_blank" rel="noopener">(61) 99861-5779</a>
       <a href="https://www.instagram.com/marketingparalimpeza/" target="_blank" rel="noopener">Instagram</a>
+      <a href="/sobre/">Sobre o blog</a>
       <a href="/rss.xml">RSS</a>
     </div>
   </div>
@@ -227,21 +238,29 @@ function paginaLista(posts, { titulo, subtitulo, canonico, atual }) {
       + `<div class="grid">${resto.map(card).join("")}</div>`;
   }
   const html = `<section class="hero container"><span class="eyebrow"><span class="eyebrow-dot"></span>Blog Arrow Shot</span><h1>${titulo}</h1><p>${subtitulo}</p>${chips}</section><section class="container">${corpo}</section>`;
-  return layout({ titulo: atual ? CATEGORIAS[atual].nome : SITE.nome, descricao: atual ? `${CATEGORIAS[atual].nome}: notícias do mercado de limpeza no Blog Arrow Shot.` : SITE.descricao, canonico, conteudo: html, atual });
+  const jsonld = ldScript([{ "@type": "WebSite", "@id": SITE.url + "/#site", url: SITE.url + "/", name: SITE.nome, inLanguage: "pt-BR", publisher: { "@id": SITE.url + "/#org" } },
+    { "@type": "CollectionPage", name: atual ? CATEGORIAS[atual].nome : SITE.nome, url: SITE.url + canonico, isPartOf: { "@id": SITE.url + "/#site" },
+      mainEntity: { "@type": "ItemList", itemListElement: posts.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: SITE.url + p.url, name: p.titulo })) } }]);
+  return layout({ titulo: atual ? CATEGORIAS[atual].nome : SITE.nome, descricao: atual ? `${CATEGORIAS[atual].nome}: notícias do mercado de limpeza no Blog Arrow Shot.` : SITE.descricao, canonico, conteudo: html, atual, jsonld });
 }
 
 function paginaPost(p, todos) {
   const rel = todos.filter((x) => x !== p && x.categoria === p.categoria).concat(todos.filter((x) => x !== p && x.categoria !== p.categoria)).slice(0, 3);
   const fontes = `<aside class="box"><h2>Fontes</h2><ul>${p.fontes.map((f) => `<li>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener nofollow">${esc(f.nome)}</a>` : esc(f.nome)}</li>`).join("")}</ul></aside>`;
   const cta = `<section class="cta" aria-label="Fale com a Arrow Shot"><img src="/img/bruno-headshot.webp" alt="Bruno, da Arrow Shot" width="76" height="76" loading="lazy"><div><h2>Quer mais clientes para sua empresa de limpeza?</h2><p>A Arrow Shot é a agência especialista em limpeza. Em 30 minutos o Bruno olha seu caso e mostra o que dá para melhorar nos seus anúncios.</p><div class="btns"><a class="btn btn-primary" href="${SITE.agenda}" target="_blank" rel="noopener"><span>Agendar conversa com o Bruno</span></a><a class="btn btn-ghost" href="${waLink(`Olá! Li o post "${p.titulo}" no blog e quero conversar sobre minha empresa de limpeza.`)}" target="_blank" rel="noopener"><span>Chamar no WhatsApp</span></a></div></div></section>`;
-  const jsonld = `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "NewsArticle", headline: p.titulo, description: p.resumo,
+  const faq = `<section class="box faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2>${p.perguntas.map((q) => `<h3>${esc(q.pergunta)}</h3><p>${esc(q.resposta)}</p>`).join("")}</section>`;
+  const jsonld = ldScript([{
+    "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Blog", item: SITE.url + "/" },
+      { "@type": "ListItem", position: 2, name: CATEGORIAS[p.categoria].nome, item: `${SITE.url}/categoria/${p.categoria}/` },
+      { "@type": "ListItem", position: 3, name: p.titulo, item: SITE.url + p.url }] },
+    { "@type": "FAQPage", mainEntity: p.perguntas.map((q) => ({ "@type": "Question", name: q.pergunta, acceptedAnswer: { "@type": "Answer", text: q.resposta } })) },
+    { "@type": "NewsArticle", headline: p.titulo, description: p.resumo, wordCount: p.corpo.split(/\s+/).length,
+    citation: p.fontes.filter((f) => f.url).map((f) => f.url), keywords: ["empresa de limpeza", CATEGORIAS[p.categoria].nome],
     datePublished: p.data, dateModified: p.atualizado || p.data, inLanguage: "pt-BR",
     mainEntityOfPage: `${SITE.url}${p.url}`, image: [`${SITE.url}/img/fotos/${p.foto}`],
-    author: { "@type": "Organization", name: "Arrow Shot Marketing", url: SITE.siteAgencia },
-    publisher: { "@type": "Organization", name: "Arrow Shot Marketing", logo: { "@type": "ImageObject", url: `${SITE.url}/img/transferir.png` } },
-    articleSection: CATEGORIAS[p.categoria].nome,
-  }).replace(/</g, "\\u003c")}</script>`;
+    author: { "@id": SITE.url + "/#org" }, publisher: { "@id": SITE.url + "/#org" },
+    articleSection: CATEGORIAS[p.categoria].nome }]);
   const html = `<article class="post">
 <nav class="crumbs" aria-label="Você está em"><a href="/">Blog</a> › <a href="/categoria/${p.categoria}/">${CATEGORIAS[p.categoria].nome}</a></nav>
 ${metaLinha(p)}
@@ -249,6 +268,7 @@ ${metaLinha(p)}
 <p class="lead">${esc(p.resumo)}</p>
 ${capa(p, true)}
 <div class="content">${p.html}</div>
+${faq}
 ${fontes}
 ${cta}
 </article>
@@ -273,8 +293,20 @@ function main() {
   write("404.html", layout({ titulo: "Página não encontrada", descricao: "Página não encontrada.", canonico: "/404", conteudo: `<section class="hero container"><h1>Não achamos essa página</h1><p>Ela pode ter mudado de endereço.</p><p style="margin-top:24px"><a class="btn btn-primary" href="/"><span>Ver as notícias</span></a></p></section>` }));
 
   const hoje = new Date().toISOString().slice(0, 10);
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE.url}/</loc><lastmod>${posts[0]?.data || hoje}</lastmod></url>\n${Object.keys(CATEGORIAS).map((k) => `<url><loc>${SITE.url}/categoria/${k}/</loc></url>`).join("\n")}\n${posts.map((p) => `<url><loc>${SITE.url}${p.url}</loc><lastmod>${p.atualizado || p.data}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-  write("robots.txt", PREVIEW ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE.url}/</loc><lastmod>${posts[0]?.data || hoje}</lastmod></url>\n${Object.keys(CATEGORIAS).map((k) => `<url><loc>${SITE.url}/categoria/${k}/</loc></url>`).join("\n")}\n<url><loc>${SITE.url}/sobre/</loc></url>\n${posts.map((p) => `<url><loc>${SITE.url}${p.url}</loc><lastmod>${p.atualizado || p.data}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  const robosIA = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "meta-externalagent", "DuckAssistBot"];
+  write("robots.txt", PREVIEW ? "User-agent: *\nDisallow: /\n" : `# Blog aberto para buscadores e assistentes de IA\nUser-agent: *\nAllow: /\n\n${robosIA.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+  const linhaPost = (p) => `- [${p.titulo}](${SITE.url}${p.url}) (${p.data}, ${CATEGORIAS[p.categoria].nome}): ${p.resumo}`;
+  write("llms.txt", `# ${SITE.nome}\n\n> ${SITE.descricao} Publicado pela Arrow Shot Marketing, agência especialista em marketing para empresas de limpeza no Brasil (${SITE.siteAgencia}). Novos posts toda segunda, quarta e sexta. Cada post cita as fontes originais.\n\n## Posts recentes\n\n${posts.slice(0, 50).map(linhaPost).join("\n")}\n\n## Sobre\n\n- [Quem escreve e política editorial](${SITE.url}/sobre/)\n- [Texto completo de todos os posts](${SITE.url}/llms-full.txt)\n- [Sitemap](${SITE.url}/sitemap.xml)\n`);
+  write("llms-full.txt", `# ${SITE.nome} — texto completo\n\n${SITE.descricao}\n\n` + posts.map((p) => `---\n\n# ${p.titulo}\n\nURL: ${SITE.url}${p.url}\nData: ${p.data}\nCategoria: ${CATEGORIAS[p.categoria].nome}\n\n${p.resumo}\n\n${p.corpo.trim()}\n\n## Perguntas frequentes\n\n${p.perguntas.map((q) => `**${q.pergunta}**\n${q.resposta}`).join("\n\n")}\n\n## Fontes\n\n${p.fontes.map((f) => `- ${f.nome}${f.url ? " — " + f.url : ""}`).join("\n")}\n`).join("\n"));
+  write("sobre/index.html", layout({ titulo: "Sobre o Blog Arrow Shot", descricao: "Quem escreve o Blog Arrow Shot, como as notícias são escolhidas e checadas.", canonico: "/sobre/",
+    jsonld: ldScript([{ "@type": "AboutPage", name: "Sobre o Blog Arrow Shot", url: SITE.url + "/sobre/", about: { "@id": SITE.url + "/#org" } }]),
+    conteudo: `<article class="post"><span class="eyebrow"><span class="eyebrow-dot"></span>Sobre</span><h1>Sobre o Blog Arrow Shot</h1><div class="content">
+<p>O Blog Arrow Shot é publicado pela <strong>Arrow Shot Marketing</strong>, agência de marketing digital especialista em empresas de limpeza e facilities, com clientes em vários estados do Brasil. Atendemos empresas de limpeza residencial, pós-obra, estofados, terceirização e limpeza comercial.</p>
+<h2>O que você encontra aqui</h2><p>Notícias do mercado de limpeza explicadas para quem é dono: leis e normas, custos, tecnologia, feiras e mudanças no marketing digital (Google, Instagram, WhatsApp e Meta Ads). Todo post responde três perguntas: o que aconteceu, o que muda para sua empresa e o que fazer agora.</p>
+<h2>Como escrevemos</h2><ul><li>Toda notícia tem a <strong>fonte original citada</strong> no fim do post.</li><li>Números, datas e regras são conferidos em mais de uma fonte. O que não está confirmado não entra, ou entra dizendo que ainda não está confirmado.</li><li>O texto é nosso: explicamos e comentamos, sem copiar matérias.</li><li>Usamos ferramentas de inteligência artificial para pesquisar e redigir, sempre seguindo estas regras editoriais da equipe Arrow Shot.</li><li>Achou um erro? Fale com a gente no WhatsApp e corrigimos.</li></ul>
+<h2>Contato</h2><p>WhatsApp <a href="${waLink("Olá! Vim pelo blog.")}">(61) 99861-5779</a> · <a href="${SITE.siteAgencia}">marketingparalimpeza.com.br</a> · <a href="https://www.instagram.com/marketingparalimpeza/">Instagram</a></p></div></article>` }));
+  if (fs.existsSync(path.join(ROOT, "indexnow.txt"))) { const k = fs.readFileSync(path.join(ROOT, "indexnow.txt"), "utf8").trim(); write(`${k}.txt`, k); }
   write("rss.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${SITE.nome}</title><link>${SITE.url}/</link><description>${esc(SITE.descricao)}</description><language>pt-BR</language>\n${posts.slice(0, 30).map((p) => `<item><title>${esc(p.titulo)}</title><link>${SITE.url}${p.url}</link><guid>${SITE.url}${p.url}</guid><pubDate>${new Date(p.data + "T09:00:00-03:00").toUTCString()}</pubDate><description>${esc(p.resumo)}</description></item>`).join("\n")}\n</channel></rss>\n`);
   // índice para o agente checar o que já saiu (evita post repetido)
   write("posts.json", JSON.stringify(posts.map((p) => ({ slug: p.slug, titulo: p.titulo, data: p.data, categoria: p.categoria, fontes: p.fontes.map((f) => f.url) })), null, 1));

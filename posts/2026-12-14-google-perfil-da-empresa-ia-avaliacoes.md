@@ -5,6 +5,10 @@ data: 2026-12-14
 hora: 05:00
 categoria: marketing
 foto: celular-marketing-2.jpg
+perguntas:
+  - O Google resume as avaliações com inteligência artificial? | Sim. Em 2026 o Google passou a mostrar resumos feitos por IA a partir das avaliações, fotos, posts e site do Perfil da Empresa, muitas vezes com mais destaque que as estrelas.
+  - Como conseguir avaliações melhores no Google para empresa de limpeza? | Pedir avaliação ao fim de cada serviço com o link direto e sugerir que o cliente comente o tipo de limpeza, o bairro, a pontualidade e o cuidado. Avaliação com texto concreto pesa mais.
+  - Comprar avaliação no Google é arriscado? | Sim. O Google passou a avisar e punir perfis com avaliações falsas ou incentivadas, o que pode derrubar a nota e marcar o perfil.
 fontes:
   - Noevu — Minha empresa no Google: o esforço vale a pena? | https://noevu.ch/pt/dicas/marketing-branding/google-my-business
   - Digno Design — Perfil da Empresa no Google e a IA: o que atualizar | https://dignodesign.com.br/perfil-da-empresa-no-google-e-a-ia/

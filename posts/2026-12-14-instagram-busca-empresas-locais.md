@@ -5,6 +5,9 @@ data: 2026-12-14
 hora: 02:00
 categoria: marketing
 foto: celular-marketing-1.jpg
+perguntas:
+  - Como a empresa de limpeza aparece na busca do Instagram? | Colocando o serviço e a cidade no campo Nome do perfil, escrevendo a bio com o que faz e onde atende e usando legendas que descrevem o serviço, o bairro e o resultado.
+  - Hashtag ainda funciona no Instagram para empresa de limpeza? | A busca do Instagram passou a entender palavras-chave nas legendas, no nome e na bio, e não depende só de hashtags. Texto claro sobre o serviço e a região conta mais.
 fontes:
   - Diário Induscom — Instagram deixa de ser apenas rede social e se aproxima dos mecanismos de busca | https://www.diarioinduscom.com.br/Noticias/885613/instagram_deixa_de_ser_apenas_rede_social_e_se_aproxima_dos_mecanismos_de_busca
   - Metricool — Instagram Updates & News 2026 | https://metricool.com/instagram-news/

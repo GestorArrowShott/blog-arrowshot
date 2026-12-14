@@ -5,6 +5,10 @@ data: 2026-12-14
 hora: 04:00
 categoria: produtos
 foto: produtos-limpeza-2.jpg
+perguntas:
+  - Como saber se um produto de limpeza é regularizado na Anvisa? | Procure o número de registro ou de notificação no rótulo e confira na consulta de saneantes do site da Anvisa. Mesmo produtos de risco 1 precisam estar notificados antes de serem vendidos.
+  - A empresa de limpeza responde por produto irregular? | Sim. A empresa aplica o produto na casa ou na empresa do cliente e pode responder por dano ou intoxicação. Por isso deve comprar com nota fiscal e guardar a ficha de segurança (FISPQ).
+  - O que mudou nas regras de saneantes da Anvisa em 2026? | Em agosto saiu uma norma nova de classificação e regularização por risco, com regras de rótulo e embalagem, e em outubro a Anvisa proibiu produtos vendidos sem regularização.
 fontes:
   - O Tempo — Anvisa altera regras para venda de produtos de limpeza | https://www.otempo.com.br/politica/2026/8/28/anvisa-altera-regras-para-venda-de-produtos-de-limpeza
   - ENM Agora — Anvisa proíbe saneantes irregulares e reacende alerta sobre procedência | https://enmagora.com.br/anvisa-proibe-saneantes-irregulares-2026/

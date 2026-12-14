@@ -30,3 +30,10 @@ jobs:
           path: dist
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Avisar buscadores (IndexNow - Bing, Yandex etc.)
+        continue-on-error: true
+        run: |
+          KEY=$(cat indexnow.txt)
+          URLS=$(node -e 'const p=require("./dist/posts.json");console.log(JSON.stringify(["https://blog.marketingparalimpeza.com.br/",...p.slice(0,10).map(x=>"https://blog.marketingparalimpeza.com.br/"+x.slug+"/")]))')
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"blog.marketingparalimpeza.com.br\",\"key\":\"$KEY\",\"keyLocation\":\"https://blog.marketingparalimpeza.com.br/$KEY.txt\",\"urlList\":$URLS}"

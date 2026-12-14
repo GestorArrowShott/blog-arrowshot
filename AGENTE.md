@@ -37,6 +37,9 @@ resumo: 1–2 frases (até ~160 caracteres) dizendo o fato e por que importa ao 
 data: AAAA-MM-DD (dia em que você está escrevendo)
 categoria: mercado | legislacao | produtos | marketing | gestao | eventos
 foto: nome-do-arquivo.jpg (de fotos.json)
+perguntas:
+  - Pergunta que o dono faria no Google ou no ChatGPT? | Resposta direta e completa em 1–3 frases, sem o caractere |
+  - (2 a 3 perguntas por post)
 fontes:
   - Nome do veículo — título da matéria | https://link-da-materia
   - Outra fonte | https://...
@@ -58,6 +61,15 @@ Texto em Markdown (## subtítulos, listas, **negrito**, [links](https://...), > 
 - Não cite clientes da Arrow Shot pelo nome.
 - Não precisa escrever CTA no texto, porque a página já coloca o bloco "Agendar conversa com o Bruno".
 - Assunto sensível (acidente, morte, processo trabalhista com nome de pessoa): trate com respeito e sem sensacionalismo. Na dúvida, escolha outro assunto.
+
+## Para aparecer nas respostas de IA (GEO) e no Google
+O blog é otimizado para o ChatGPT, o Gemini, o Perplexity e a Visão Geral com IA do Google citarem a gente. Por isso:
+- **Responda primeiro, explique depois.** A 1ª frase do post traz o fato completo: quem, o quê, quando e o número principal.
+- **Título e subtítulos com as palavras que o dono pesquisa**, como "empresa de limpeza", "pós-obra", "terceirização", "NR-1" ou "13º salário", e nomes, leis e datas por extenso.
+- **Escreva números e datas exatos e com fonte.** Evite "recentemente" ou "em breve" e prefira "em 16 de dezembro de 2026".
+- **Use o campo `perguntas` com 2–3 perguntas reais**, do jeito que alguém digitaria, e respostas que fazem sentido sozinhas, sem depender do resto do texto. Elas viram o bloco "Perguntas frequentes" e os dados de FAQ da página.
+- **Escreva frases que se sustentam sozinhas.** Cada parágrafo deve ser entendido mesmo se a IA citar só ele.
+- Não crie página nem arquivo para SEO. O `build.js` já gera o sitemap, o `llms.txt`, os dados estruturados e o aviso ao Bing.
 
 ## Categorias
 | chave | quando usar |

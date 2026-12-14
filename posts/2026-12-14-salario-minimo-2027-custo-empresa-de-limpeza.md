@@ -5,6 +5,10 @@ data: 2026-12-14
 hora: 08:00
 categoria: gestao
 foto: contas-calculadora-2.jpg
+perguntas:
+  - Qual o salário mínimo de 2027? | O valor mais citado é de R$ 1.743 a partir de 1º de janeiro de 2027, alta de cerca de 7,5%. Projeções variam entre R$ 1.741 e R$ 1.744, e o valor final é definido em decreto.
+  - Como o salário mínimo de 2027 afeta a empresa de limpeza? | Aumenta o salário de quem ganha o piso e o adicional de insalubridade, que em regra é calculado sobre o mínimo. Somado à jornada de 42 horas, o custo por hora sobe e os contratos precisam de reajuste.
+  - Quanto fica a insalubridade de 40% com o mínimo de 2027? | Com o mínimo de cerca de R$ 1.743, o adicional de 40% fica perto de R$ 697 por mês por colaborador, salvo regra diferente na convenção coletiva.
 fontes:
   - Plantão Brasil — Salário mínimo terá reajuste de 7,5% e chegará a R$ 1.743 em 2027 | https://www.plantaobrasil.net/noticias/168599-salario-minimo-tera-reajuste-de-7-5-e-chegara-a-r-1-743-em-2027
   - CSB — Salário mínimo de 2027 pode chegar a R$ 1.744 após revisão do PIB | https://csb.org.br/noticias/salario-minimo-2027-pode-chegar-r-1744-revisao-pib

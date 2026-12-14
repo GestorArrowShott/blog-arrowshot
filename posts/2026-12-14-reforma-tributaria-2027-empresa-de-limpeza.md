@@ -5,6 +5,10 @@ data: 2026-12-14
 hora: 09:00
 categoria: legislacao
 foto: contas-calculadora-1.jpg
+perguntas:
+  - O que muda na reforma tributária em 2027 para empresa de limpeza? | Em 1º de janeiro de 2027 a CBS substitui o PIS e a Cofins com alíquota cheia, o IBS começa em 0,1% e o ISS continua. As notas passam a destacar IBS e CBS, mesmo para quem segue no Simples Nacional.
+  - Empresa de limpeza no Simples Nacional sai do Simples com a reforma? | Não. O Simples continua. A novidade é poder escolher pagar IBS e CBS por fora do DAS, o chamado Simples híbrido, o que pode gerar mais crédito para clientes que são empresas.
+  - Vale a pena o Simples híbrido para empresa de limpeza? | Depende de para quem você vende. Quem atende pessoa física quase não ganha nada. Quem presta serviço para empresas, condomínios comerciais ou indústrias pode ficar mais competitivo porque gera mais crédito ao cliente. A decisão deve ser feita com o contador.
 fontes:
   - RBTV — Limpidus orienta rede sobre impactos da reforma tributária | https://rbtv.com.br/noticia/42376/limpidus-orienta-rede-sobre-impactos-da-reforma-tributaria
   - Conube — Simples Nacional 2027: o que muda com a Reforma Tributária | https://conube.com.br/blog/simples-nacional-reforma-tributaria/

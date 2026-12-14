@@ -4,6 +4,10 @@ resumo: A Súmula 448 do TST garante adicional em grau máximo para quem limpa b
 data: 2026-12-14
 categoria: gestao
 foto: banheiro-limpeza-1.jpg
+perguntas:
+  - Quem limpa banheiro tem direito a insalubridade? | Quem higieniza e recolhe o lixo de banheiro de uso público ou coletivo de grande circulação tem direito ao adicional de insalubridade em grau máximo, de 40%, segundo a Súmula 448 do TST.
+  - Limpeza de banheiro residencial dá insalubridade? | Em regra não. Banheiro de casa ou de escritório pequeno, de uso restrito, costuma ficar fora da Súmula 448. Cada caso depende do laudo e do que for provado.
+  - Como a empresa de limpeza deve tratar a insalubridade no preço? | Fazendo laudo técnico (LTCAT), colocando o adicional na folha dos postos com banheiro coletivo e incluindo esse custo no orçamento desde o início, além de entregar e registrar os EPIs.
 fontes:
   - Migalhas — Limpa banheiro no trabalho? A súmula 448 do TST garante 40% a mais | https://www.migalhas.com.br/depeso/469523/limpa-banheiro-no-trabalho-a-sumula-448-do-tst-garante-40-a-mais
   - TST — Súmula nº 448 (Res. 194/2014)

@@ -5,6 +5,10 @@ data: 2026-12-14
 hora: 11:00
 categoria: gestao
 foto: documento-lei-1.jpg
+perguntas:
+  - Qual o prazo da segunda parcela do 13º em 2026? | Sexta-feira, 18 de dezembro de 2026. O prazo legal é dia 20, mas em 2026 cai num domingo, então o pagamento deve ser feito no último dia útil antes.
+  - O 13º de quem recebe insalubridade inclui o adicional? | Sim. O 13º considera a remuneração, incluindo a média de adicionais como insalubridade, horas extras e noturno, quando o empregado recebe.
+  - O que acontece se a empresa pagar o 13º atrasado? | Pode levar multa administrativa na fiscalização do trabalho e virar pedido em reclamação trabalhista, além de desgastar a relação com a equipe.
 fontes:
   - InvestNews — Segunda parcela do 13º salário 2026: quando cai e quais são os descontos | https://investnews.com.br/economia/segunda-parcela-do-13o-salario-2026/amp/
   - Gazeta SP — 13º salário de 2026: segunda parcela deve ser antecipada para 18 de dezembro | https://www.gazetasp.com.br/economia/13o-salario-de-2026-tem-primeira-parcela-ate-30-de-novembro-e-segunda-deve-ser-antecipada-para-18-de-dezembro/

@@ -5,6 +5,10 @@ data: 2026-12-14
 hora: 10:00
 categoria: legislacao
 foto: equipe-limpeza-2.jpg
+perguntas:
+  - Quando a jornada máxima cai para 42 horas? | A partir de 16 de dezembro de 2026 a jornada máxima semanal no Brasil passa de 44 para 42 horas, sem redução de salário. Em dezembro de 2027 cai para 40 horas, com duas folgas por semana.
+  - O que a empresa de limpeza precisa fazer com a jornada de 42 horas? | Refazer as escalas para ninguém passar de 42 horas semanais, recalcular o custo de cada posto e o valor da hora, conferir a convenção coletiva com o contador e negociar o reajuste com os clientes de contrato.
+  - A jornada de 42 horas vale para quem faz limpeza por diária? | Vale para todo empregado com carteira assinada. Quem vende serviço avulso, como diária, pós-obra ou estofado, sente menos, mas cabe menos serviço na semana com a mesma equipe, e o preço deve ser ajustado.
 fontes:
   - ISTOÉ Dinheiro — Fim da escala 6×1: transição começa em 16 de dezembro | https://istoedinheiro.com.br/fim-escala-6x1-16-dezembro-2026-jornada-42-horas-stf
   - Brasil em Folhas — Empresas de limpeza urbana temem fim da escala 6×1 | https://brasilemfolhas.com.br/2026/12/empresas-de-limpeza-urbana-temem-fim-da-escala-6x1/

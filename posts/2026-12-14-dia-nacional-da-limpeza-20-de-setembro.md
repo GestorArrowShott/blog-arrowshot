@@ -5,6 +5,9 @@ data: 2026-12-14
 hora: 03:00
 categoria: mercado
 foto: equipe-limpeza-1.jpg
+perguntas:
+  - Existe Dia Nacional da Limpeza no Brasil? | Ainda não em lei. O Projeto de Lei 5.354/2026, no Senado, propõe criar o Dia Nacional da Limpeza em 20 de setembro, para valorizar os profissionais e incentivar ações de limpeza e educação ambiental.
+  - Como a empresa de limpeza pode usar o Dia Nacional da Limpeza? | Com ação de valorização da equipe, conteúdo nas redes mostrando o time real e depoimentos de clientes, planejando a data no calendário de marketing.
 fontes:
   - Senado Federal — Projeto de Lei n° 5354, de 2026 | https://www25.senado.leg.br/web/atividade/materias/-/materia/175783
   - Senado — Consulta pública do PL 5354/2026 | https://www12.senado.leg.br/ecidadania/visualizacaomateria?id=175783
